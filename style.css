@@ -1,0 +1,398 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --bg: #080808;
+  --surface: #111;
+  --text: #f2ece0;
+  --accent: #f5a623;
+  --muted: rgba(242, 236, 224, 0.5);
+  --code-bg: #1a1a1a;
+  --code-text: #d4d4d4;
+  --green: #22c55e;
+  --slide-w: 100vw;
+  --slide-h: 100vh;
+}
+html {
+  font-size: clamp(14px, 1.6vw, 20px);
+}
+body {
+  font-family: "Fraunces", serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ── Slide Engine ── */
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+  transform: translateX(60px);
+  overflow-y: auto;
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+.slide.prev {
+  transform: translateX(-60px);
+}
+
+/* ── Nav ── */
+.nav {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 2rem;
+  z-index: 100;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.nav button {
+  background: none;
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.7rem;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.nav button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ── Progress ── */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.35s ease;
+  z-index: 200;
+}
+
+/* ── Typography ── */
+h1 {
+  font-weight: 900;
+  font-size: 3.2rem;
+  line-height: 0.95;
+  margin-bottom: 1rem;
+}
+h2 {
+  font-weight: 700;
+  font-size: 1.8rem;
+  line-height: 1.05;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  font-family: "Space Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+p,
+.point {
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(242, 236, 224, 0.82);
+  max-width: 54ch;
+  margin-bottom: 0.6rem;
+}
+.point {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.point::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── Code ── */
+.code-block {
+  background: var(--code-bg);
+  border-left: 2px solid var(--accent);
+  padding: 0.8rem 1rem;
+  margin: 0.6rem 0 1rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--code-text);
+  white-space: pre;
+  overflow-x: auto;
+  max-height: 45vh;
+}
+.code-label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+/* ── Analogy Box ── */
+.analogy {
+  border-left: 3px solid var(--accent);
+  padding: 0.8rem 1.2rem;
+  margin: 0.8rem 0;
+  background: rgba(245, 166, 35, 0.05);
+}
+.analogy::before {
+  content: "💡 ";
+  font-size: 1.1rem;
+}
+.analogy p {
+  color: rgba(242, 236, 224, 0.72);
+  font-style: italic;
+  margin: 0;
+  font-family: "Lora", serif;
+}
+
+/* ── Slide Number ── */
+.slide-num {
+  position: absolute;
+  top: 2rem;
+  right: 3rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  color: rgba(245, 166, 35, 0.25);
+  letter-spacing: 0.1em;
+}
+
+/* ── Timing Badge ── */
+.timing {
+  display: inline-block;
+  font-family: "Space Mono", monospace;
+  font-size: 0.58rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  padding: 0.2rem 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Two Column ── */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.cols-60-40 {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+/* ── Title Slide ── */
+.slide--title {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.slide--title h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  margin-bottom: 0.4rem;
+}
+.slide--title .sub {
+  font-family: "Lora", serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.slide--title .meta {
+  font-family: "Space Mono", monospace;
+  font-size: 0.65rem;
+  color: rgba(242, 236, 224, 0.25);
+  letter-spacing: 0.08em;
+}
+.accent {
+  color: var(--accent);
+}
+
+/* ── End Slide ── */
+.slide--end {
+  align-items: center;
+  text-align: center;
+}
+.slide--end h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  margin-bottom: 1.5rem;
+}
+.qr-wrap {
+  margin: 1.5rem 0;
+}
+.qr-wrap img {
+  width: 220px;
+  height: 220px;
+  image-rendering: pixelated;
+  border: 4px solid var(--accent);
+}
+.qr-label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-top: 0.6rem;
+}
+
+/* ── Visual Demos ── */
+.demo-cursor {
+  display: inline-flex;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+.demo-cursor .arrow,
+.demo-cursor .pointer {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.demo-cursor svg {
+  width: 32px;
+  height: 32px;
+}
+
+.demo-var-box {
+  display: flex;
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+.demo-var-box div {
+  flex: 1;
+  padding: 1rem;
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  border: 1px solid rgba(245, 166, 35, 0.25);
+  background: rgba(245, 166, 35, 0.04);
+  color: var(--accent);
+}
+
+.demo-sticky {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  gap: 2px;
+  height: 180px;
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  margin: 1rem 0;
+  overflow: hidden;
+}
+.demo-sticky .left {
+  background: rgba(245, 166, 35, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+.demo-sticky .right {
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+.demo-sticky .right div {
+  padding: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.demo-hover-bar {
+  width: 3px;
+  height: 60px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s ease;
+  margin: 0.5rem 0;
+}
+.demo-hover-bar.show {
+  transform: scaleY(1);
+}
+
+.demo-faq {
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  margin: 0.8rem 0;
+  font-size: 0.75rem;
+}
+.demo-faq summary {
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Space Mono", monospace;
+  color: var(--text);
+}
+.demo-faq summary::-webkit-details-marker {
+  display: none;
+}
+.demo-faq summary::after {
+  content: "[+]";
+  color: var(--accent);
+}
+.demo-faq[open] summary::after {
+  content: "[−]";
+}
+.demo-faq .answer {
+  padding: 0.4rem 0.8rem 0.6rem;
+  color: var(--muted);
+  font-family: "Lora", serif;
+  font-style: italic;
+  border-top: 1px solid rgba(245, 166, 35, 0.1);
+}
+
+@media (max-width: 900px) {
+  .slide {
+    padding: 2rem 2rem;
+  }
+  .cols,
+  .cols-60-40 {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  h1 {
+    font-size: 2.2rem;
+  }
+}

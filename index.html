@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Masterclass — Frontend Simplified</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;700;900&family=Space+Mono:wght@400;700&family=Lora:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+
+    <div class="deck" id="deck">
+      <!-- ═══ SLIDE 0: TITLE ═══ -->
+      <div class="slide slide--title active" data-i="0">
+        <h1>CSS <span class="accent">Masterclass</span></h1>
+        <p class="sub">Advanced CSS Techniques in a Real-World Project</p>
+        <p class="meta">Frontend Simplified Capstone · Live Session</p>
+        <p class="meta" style="margin-top: 0.3rem">
+          ~60 min · 16 Topics · Menti Quiz at the End
+        </p>
+      </div>
+
+      <!-- ═══ SLIDE 1: Custom Cursors ═══ -->
+      <div class="slide" data-i="1">
+        <span class="slide-num">01 / 16</span>
+        <span class="timing">⏱ 0:00 – 3:00</span>
+        <h1>Custom <span class="accent">Cursors</span></h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              The whole goal of a capstone is to combine everything learned into
+              one polished project — every technique today comes together here.
+            </p>
+            <p class="point">
+              Two custom SVG cursors: gold arrow (body) + angular square
+              (interactive elements).
+            </p>
+            <p class="point">
+              Embedded as data URIs — zero extra network requests.
+            </p>
+            <p class="point">
+              Hotspot coordinates (3 3) set the click-point at the arrow tip.
+            </p>
+            <p class="point">
+              Fallback values (auto / pointer) if custom cursor fails.
+            </p>
+            <div class="analogy">
+              <p>
+                Like a pen — casual grip for reading, pressed grip for signing.
+                We customize both.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div class="code-label">body cursor</div>
+            <div class="code-block">
+              body { cursor: url("data:image/svg+xml, ...arrow SVG...") 3 3,
+              auto; }
+            </div>
+            <div class="code-label">interactive elements</div>
+            <div class="code-block">
+              a, button, summary, [role="button"] { cursor:
+              url("data:image/svg+xml, ...square SVG...") 4 4, pointer; }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 2: CSS Variables ═══ -->
+      <div class="slide" data-i="2">
+        <span class="slide-num">02 / 16</span>
+        <span class="timing">⏱ 3:00 – 7:00</span>
+        <h1>CSS Variables & <span class="accent">Design Tokens</span></h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              A CSS variable is a reusable value stored using --name syntax,
+              used throughout CSS with var().
+            </p>
+            <p class="point">
+              Global tokens in :root — spacing, colors, shadows. The "master
+              faders."
+            </p>
+            <p class="point">
+              Section-scoped tokens — each component defines its OWN variables.
+            </p>
+            <p class="point">Change one value → cascades everywhere.</p>
+            <div class="analogy">
+              <p>
+                Like a mixing board in a studio — each fader controls one thing.
+                Move one fader, it changes everywhere. No walking to every
+                speaker.
+              </p>
+            </div>
+            <div class="demo-var-box">
+              <div>--accent<br />#f5a623</div>
+              <div>--spacing-4<br />1rem</div>
+              <div>--shadow-md<br />0 4px 6px...</div>
+            </div>
+          </div>
+          <div>
+            <div class="code-label">:root — global tokens</div>
+            <div class="code-block">
+              :root { --theme-page-bg: #f6f2ea; --theme-accent: #b26a11;
+              --spacing-4: 1rem; }
+            </div>
+            <div class="code-label">section-scoped tokens</div>
+            <div class="code-block">
+              .broadcast-coaching { --bc-accent: #ffbf47; --bc-text: #f3ede2; }
+              .faq-interrogation { --faq-accent: #ffbf47; --faq-answer-accent:
+              #7cd992; }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 3: Dark Mode ═══ -->
+      <div class="slide" data-i="3">
+        <span class="slide-num">03 / 16</span>
+        <span class="timing">⏱ 7:00 – 12:00</span>
+        <h1>Dark Mode <span class="accent">Implementation</span></h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              Three pieces: light defaults in :root, dark overrides on
+              body.dark-theme, minimal JS.
+            </p>
+            <p class="point">
+              Only JS: 2 lines for system preference detection + 1 toggle
+              function.
+            </p>
+            <p class="point">
+              Icon swap (☀/☾) is pure CSS — show/hide based on body class.
+            </p>
+            <div class="analogy">
+              <p>
+                Like a second preset on the mixing board — press one button and
+                every fader snaps to different positions. Same speakers, same
+                wiring. Just different settings.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div class="code-label">light defaults → dark override</div>
+            <div class="code-block">
+              :root { --theme-page-bg: #f6f2ea; --theme-accent: #b26a11; }
+              body.dark-theme { --theme-page-bg: #080808; --theme-accent:
+              #f5a623; }
+            </div>
+            <div class="code-label">the only javascript</div>
+            <div class="code-block">
+              if (matchMedia("(prefers-color-scheme: dark)") .matches) {
+              document.body.classList.add("dark-theme"); } function
+              toggleTheme() { document.body.classList.toggle("dark-theme"); }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 4: Hero Animations ═══ -->
+      <div class="slide" data-i="4">
+        <span class="slide-num">04 / 16</span>
+        <span class="timing">⏱ 12:00 – 17:00</span>
+        <h1>Hero <span class="accent">Entrance</span> Animations</h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              Staggered entrance — elements appear in sequence like actors on a
+              stage.
+            </p>
+            <p class="point">
+              Pattern: start invisible (opacity:0 + translateY), animate to
+              visible, use forwards to keep end state.
+            </p>
+            <p class="point">
+              animation-delay creates the cascade: 0.5s → 0.65s → 0.8s → 0.95s.
+            </p>
+            <p class="point">
+              The word "Change" has a double animation — slide in AND
+              letter-spacing snap.
+            </p>
+            <p class="point">
+              cubic-bezier(0.16,1,0.3,1) = fast start, smooth decelerate = "snap
+              into place."
+            </p>
+            <div class="analogy">
+              <p>
+                Like a movie opening — title fades in, subtitle follows a beat
+                later, tagline after that. Your eye follows a natural path.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div class="code-label">staggered headline</div>
+            <div class="code-block">
+              .hero__headline-line { opacity: 0; transform: translateY(30px);
+              animation: flLineIn .65s cubic-bezier(.16,1,.3,1) forwards; }
+              .line--light { animation-delay: .5s } .line--strong1 {
+              animation-delay: .65s } .line--strong2 { animation-delay: .8s }
+              .line--strong3 { animation-delay: .95s }
+            </div>
+            <div class="code-label">letter-spacing snap</div>
+            <div class="code-block">
+              @keyframes flChangeSnap { from { letter-spacing: 0.2em } to {
+              letter-spacing: 0 } }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 5: Link & Button Hover ═══ -->
+      <div class="slide" data-i="5">
+        <span class="slide-num">05 / 16</span>
+        <span class="timing">⏱ 17:00 – 21:00</span>
+        <h1>Link & Button <span class="accent">Hover</span> Animations</h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              The transition property makes CSS changes smooth instead of
+              instant.
+            </p>
+            <p class="point">
+              Pattern 1: Underline reveal — pseudo-element with scaleX(0) →
+              scaleX(1) + transform-origin:left.
+            </p>
+            <p class="point">
+              Pattern 2: Ghost button — solid bg goes transparent, text/border
+              swap to accent.
+            </p>
+            <p class="point">Both patterns repeat across the ENTIRE site.</p>
+            <div class="analogy">
+              <p>
+                The underline is like pulling a thread under a word — starts
+                from the left edge and stretches to the right.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div class="code-label">underline reveal</div>
+            <div class="code-block">
+              .nav__link::after { content: ""; position: absolute; left: 0;
+              right: 0; bottom: -.3rem; height: 1px; background: var(--accent);
+              transform: scaleX(0); transform-origin: left; transition:
+              transform 0.2s ease; } .nav__link:hover::after { transform:
+              scaleX(1); }
+            </div>
+            <div class="code-label">ghost button</div>
+            <div class="code-block">
+              .cta:hover { background: transparent; color: var(--accent);
+              border-color: var(--accent); }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 6: Outcome Card Hover ═══ -->
+      <div class="slide" data-i="6">
+        <span class="slide-num">06 / 16</span>
+        <span class="timing">⏱ 21:00 – 24:00</span>
+        <h1>Outcome Card <span class="accent">Hover</span></h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              Four simultaneous changes: lift, brightness, border glow, colored
+              shadow.
+            </p>
+            <p class="point">
+              Each card has its OWN --accent-color variable (amber, teal, coral,
+              violet).
+            </p>
+            <p class="point">
+              color-mix() blends accent with white (lighter border) and black
+              (darker shadow).
+            </p>
+            <p class="point">
+              ONE hover rule → automatically correct for all four card colors.
+            </p>
+          </div>
+          <div>
+            <div class="code-label">per-card accent</div>
+            <div class="code-block">
+              .card--amber { --accent-color: #e4b84d } .card--teal {
+              --accent-color: #3fc3b3 } .card--coral { --accent-color: #ff7c67 }
+              .card--violet { --accent-color: #9c87ff }
+            </div>
+            <div class="code-label">one hover rule, four results</div>
+            <div class="code-block">
+              .outcome-card:hover { transform: translateY(-6px); filter:
+              brightness(1.08); border-color: color-mix(in oklab,
+              var(--accent-color), white 22%); box-shadow: 0 12px 28px
+              color-mix( in oklab, var(--accent-color), black 75%); }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 7: Why-Us Card Hover ═══ -->
+      <div class="slide" data-i="7">
+        <span class="slide-num">07 / 16</span>
+        <span class="timing">⏱ 24:00 – 28:00</span>
+        <h1>Why-Us Card <span class="accent">Triple</span> Hover</h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Three Simultaneous Effects</h3>
+            <p class="point">
+              <strong>Left bar:</strong> ::before with scaleY(0) → scaleY(1).
+            </p>
+            <p class="point">
+              <strong>Number reveal:</strong> clip-path: inset(100% 0 0 0) →
+              inset(0).
+            </p>
+            <p class="point">
+              <strong>Heading shimmer:</strong> background-clip:text + animated
+              gradient position.
+            </p>
+            <div class="analogy">
+              <p>
+                clip-path: inset() is like a window blind — inset(100% 0 0 0)
+                means blind pulled all the way down. inset(0 0 0 0) means fully
+                open. The transition animates it rolling up.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div class="code-label">clip-path number reveal</div>
+            <div class="code-block">
+              .whyus-card__num { clip-path: inset(100% 0 0 0); transition:
+              clip-path .62s ease; } .whyus-card:hover .whyus-card__num {
+              clip-path: inset(0 0 0 0); }
+            </div>
+            <div class="code-label">heading shimmer</div>
+            <div class="code-block">
+              @keyframes whyus-shimmer { 0% { background-position: 120% 0 } 100%
+              { background-position: -30% 0 } }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 8: Sticky Curriculum ═══ -->
+      <div class="slide" data-i="8">
+        <span class="slide-num">08 / 16</span>
+        <span class="timing">⏱ 28:00 – 33:00</span>
+        <h1>Sticky <span class="accent">Curriculum</span> Sidebar</h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              position:sticky + top:3rem + height:fit-content = sidebar pins in
+              place.
+            </p>
+            <p class="point">
+              fit-content is critical — without it, sidebar stretches to grid
+              row height.
+            </p>
+            <p class="point">
+              overflow:hidden on parent KILLS sticky. Use overflow:clip instead.
+            </p>
+            <p class="point">
+              A media query applies different styles based on screen size — used
+              here to disable sticky on mobile so the site is responsive on all
+              screen sizes.
+            </p>
+            <div class="analogy">
+              <p>
+                A magnet inside a picture frame. It stays at a certain height on
+                the wall — but can't leave the frame. When the frame scrolls
+                away, the magnet goes with it.
+              </p>
+            </div>
+            <div class="demo-sticky">
+              <div class="left">STICKY<br />SIDEBAR</div>
+              <div class="right">
+                <div>01 — Onboarding</div>
+                <div>02 — HTML & CSS</div>
+                <div>03 — Build Projects</div>
+                <div>04 — $250/Site ★</div>
+                <div>05 — JavaScript</div>
+                <div>06 — React</div>
+                <div>07 — Specialize</div>
+                <div>08 — Interviews</div>
+                <div>09 — Land a Job ★</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="code-label">the sticky setup</div>
+            <div class="code-block">
+              .curriculum-mission { overflow: clip; /* NOT hidden! */ }
+              .curriculum-mission__left { position: sticky; top: 3rem; height:
+              fit-content; }
+            </div>
+            <div class="code-label">❌ kills sticky</div>
+            <div class="code-block">
+              .parent { overflow: hidden; } /* creates scroll context → sticky
+              breaks */
+            </div>
+            <div class="code-label">mobile fallback</div>
+            <div class="code-block">
+              @media (max-width: 900px) { .curriculum-mission__left { position:
+              static; height: auto; } }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 9: Curriculum Log Hover ═══ -->
+      <div class="slide" data-i="9">
+        <span class="slide-num">09 / 16</span>
+        <span class="timing">⏱ 33:00 – 36:00</span>
+        <h1>Curriculum Log <span class="accent">Hover</span></h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              Gold accent bar scales in from top (scaleY pattern again).
+            </p>
+            <p class="point">Module number brightens (opacity transition).</p>
+            <p class="point">Text lightens on hover — subtle but effective.</p>
+            <p class="point">
+              Parent hover coordinates changes across multiple children.
+            </p>
+          </div>
+          <div>
+            <div class="code-label">coordinated hover</div>
+            <div class="code-block">
+              .log__item::before { transform: scaleY(0); transition: transform
+              .25s ease; } .log__item:hover::before { transform: scaleY(1); }
+              .log__item:hover .log__index { opacity: 1; } .log__item:hover
+              .log__title { color: #ffffff; }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 10: Newswall ═══ -->
+      <div class="slide" data-i="10">
+        <span class="slide-num">10 / 16</span>
+        <span class="timing">⏱ 36:00 – 39:00</span>
+        <h1>Newswall <span class="accent">Grid</span> Hover</h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              Flexbox is 1D (row OR column). Grid is 2D (rows AND columns). Grid
+              is used here.
+            </p>
+            <p class="point">
+              display:flex enables flexbox for easy alignment — used in nav and
+              forms.
+            </p>
+            <p class="point">
+              Cards 1 & 6 span 2 columns — asymmetric hierarchy with just CSS.
+            </p>
+            <p class="point">
+              Green glow shadow + left bar + avatar goes grayscale → color on
+              hover.
+            </p>
+          </div>
+          <div>
+            <div class="code-label">asymmetric grid</div>
+            <div class="code-block">
+              .newswall__grid { display: grid; grid-template-columns: repeat(4,
+              minmax(0, 1fr)); } .news-card:nth-child(1) { grid-column: span 2;
+              } .news-card:nth-child(6) { grid-column: span 2; }
+            </div>
+            <div class="code-label">hover + avatar color pop</div>
+            <div class="code-block">
+              .news-card:hover { transform: translateY(-5px); box-shadow: 0 14px
+              30px rgba(0,200,83,.09); } .news-card:hover .avatar { filter:
+              grayscale(0%); }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 11: Mentor Wall ═══ -->
+      <div class="slide" data-i="11">
+        <span class="slide-num">11 / 16</span>
+        <span class="timing">⏱ 39:00 – 42:00</span>
+        <h1>Mentor Wall <span class="accent">Card</span> Hover</h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">Full-bleed images with gradient overlay.</p>
+            <p class="point">
+              Filter transition: grayscale(100%) → grayscale(0%) on hover.
+            </p>
+            <p class="point">
+              Hidden "Read More" link: opacity:0 + translateY(6px), reveals on
+              hover.
+            </p>
+            <p class="point">
+              Left accent bar (scaleY pattern again — recurring toolkit).
+            </p>
+          </div>
+          <div>
+            <div class="code-label">image filter transition</div>
+            <div class="code-block">
+              .card__image { filter: grayscale(100%) contrast(1.2)
+              brightness(.5); transition: filter .5s ease; } .card:hover
+              .card__image { filter: grayscale(0%) contrast(1.1) brightness(.7);
+              }
+            </div>
+            <div class="code-label">hidden link reveal</div>
+            <div class="code-block">
+              .card__link { opacity: 0; transform: translateY(6px); transition:
+              opacity .3s, transform .3s; } .card:hover .card__link { opacity:
+              1; transform: translateY(0); }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 12: Broadcast Features ═══ -->
+      <div class="slide" data-i="12">
+        <span class="slide-num">12 / 16</span>
+        <span class="timing">⏱ 42:00 – 45:00</span>
+        <h1>Broadcast <span class="accent">Features</span> Animation</h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              Numbered items — index brightens on hover (opacity .4 → 1).
+            </p>
+            <p class="point">
+              Underline grows under text (scaleX pseudo-element pattern).
+            </p>
+            <p class="point">
+              Key: hover on PARENT, affect CHILDREN — parent is the hover zone
+              coordinating multiple descendants.
+            </p>
+          </div>
+          <div>
+            <div class="code-label">parent hover → child effects</div>
+            <div class="code-block">
+              .features__item:hover .index { opacity: 1; }
+              .features__text::after { transform: scaleX(0); transition:
+              transform 210ms ease; } .features__item:hover .text::after {
+              transform: scaleX(1); }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 13: FAQ Accordion ═══ -->
+      <div class="slide" data-i="13">
+        <span class="slide-num">13 / 16</span>
+        <span class="timing">⏱ 45:00 – 50:00</span>
+        <h1>FAQ Accordion — <span class="accent">Pure CSS</span></h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              ZERO JavaScript — uses native &lt;details&gt; + &lt;summary&gt;
+              elements.
+            </p>
+            <p class="point">
+              name="faq" makes them exclusive — opening one closes others
+              automatically.
+            </p>
+            <p class="point">
+              [open] attribute selector styles the open state — like :checked on
+              a checkbox.
+            </p>
+            <p class="point">
+              Hide default marker with list-style:none +
+              ::-webkit-details-marker.
+            </p>
+            <div class="analogy">
+              <p>
+                The [open] attribute is like :checked on a checkbox — the
+                browser manages it automatically. CSS just watches for it.
+              </p>
+            </div>
+            <details class="demo-faq" name="demo">
+              <summary>Who is Frontend Simplified for?<span></span></summary>
+              <div class="answer">
+                Anyone looking to break into tech — no prior experience needed.
+              </div>
+            </details>
+            <details class="demo-faq" name="demo">
+              <summary>Is a degree required?<span></span></summary>
+              <div class="answer">
+                No degree required. Graduates land jobs on portfolio and skills
+                alone.
+              </div>
+            </details>
+          </div>
+          <div>
+            <div class="code-label">html — exclusive group</div>
+            <div class="code-block">
+              &lt;details class="faq-item" name="faq"&gt; &lt;summary
+              class="faq-question"&gt; ...question text... &lt;/summary&gt;
+              &lt;div class="faq-answer-wrap"&gt; ...answer... &lt;/div&gt;
+              &lt;/details&gt;
+            </div>
+            <div class="code-label">css — [open] state</div>
+            <div class="code-block">
+              .faq-question { list-style: none }
+              .faq-question::-webkit-details-marker { display: none; }
+              .toggle::before { content: "[+]" } .faq-item[open] .toggle::before
+              { content: "[−]"; } .faq-item[open] .answer-wrap { max-height:
+              300px; opacity: 1; }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 14: Scroll Animations ═══ -->
+      <div class="slide" data-i="14">
+        <span class="slide-num">14 / 16</span>
+        <span class="timing">⏱ 50:00 – 54:00</span>
+        <h1>Scroll-Driven <span class="accent">Fade</span> Animations</h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              animation-timeline: view() ties animation to scroll position, not
+              a clock.
+            </p>
+            <p class="point">
+              No JavaScript, no Intersection Observer — pure CSS.
+            </p>
+            <p class="point">
+              Scroll UP and elements fade back out — it's position-based, not
+              one-shot.
+            </p>
+            <p class="point">Just add the .fadeScroll class to any element.</p>
+            <p class="point">
+              Progressive enhancement — unsupported browsers just show elements
+              immediately.
+            </p>
+            <div class="analogy">
+              <p>
+                Like a vinyl record player. Normally the motor spins the record
+                (time-based). With scroll-driven animations, YOU spin the record
+                by scrolling.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div class="code-label">the entire implementation</div>
+            <div class="code-block">
+              .fadeScroll { animation: fade-scroll both ease;
+              animation-timeline: view(); animation-range: entry 45% cover
+              100vh; } @keyframes fade-scroll { from { opacity: 0; transform:
+              translateY(150px); } to { opacity: 1; transform: translateY(0); }
+              }
+            </div>
+            <div class="code-label">usage — just add the class</div>
+            <div class="code-block">
+              &lt;div class="outcomes-grid fadeScroll"&gt; &lt;div
+              class="whyus-luxe__grid fadeScroll"&gt; &lt;section
+              class="newswall fadeScroll"&gt;
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 15: Footer Hover ═══ -->
+      <div class="slide" data-i="15">
+        <span class="slide-num">15 / 16</span>
+        <span class="timing">⏱ 54:00 – 57:00</span>
+        <h1>Footer <span class="accent">Arrow</span> Hover</h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              Arrow (→) lives in ::before pseudo-element, starts invisible +
+              shifted left.
+            </p>
+            <p class="point">
+              On hover: padding-left creates space, arrow fades and slides in.
+            </p>
+            <p class="point">
+              Two things animate simultaneously — timing matches so it feels
+              like one motion.
+            </p>
+          </div>
+          <div>
+            <div class="code-label">arrow reveal pattern</div>
+            <div class="code-block">
+              .footer__link { padding-left: 0; transition: padding-left .2s
+              ease; } .footer__link::before { content: "→"; position: absolute;
+              left: -1rem; opacity: 0; transform: translateX(-4px); transition:
+              opacity .2s, transform .2s; } .footer__link:hover { padding-left:
+              1.2rem; } .footer__link:hover::before { opacity: 1; transform:
+              translateX(0); }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 16: Performance & Best Practices ═══ -->
+      <div class="slide" data-i="16">
+        <span class="slide-num">16 / 16</span>
+        <span class="timing">⏱ 57:00 – 60:00</span>
+        <h1>Performance & <span class="accent">Best Practices</span></h1>
+        <div class="cols-60-40">
+          <div>
+            <h3>Talking Points</h3>
+            <p class="point">
+              The CSS box model = content + padding + border + margin. Animating
+              margin/padding triggers layout recalc. We only animate transform &
+              opacity (GPU-accelerated).
+            </p>
+            <p class="point">
+              Cross-browser compatibility = making sure your site works on ALL
+              browsers. That's why we use -webkit- prefixes alongside standard
+              properties.
+            </p>
+            <p class="point">
+              BEM naming (Block__Element--Modifier) keeps CSS organized and
+              reusable.
+            </p>
+            <p class="point">
+              prefers-reduced-motion kills ALL animations — accessibility
+              requirement.
+            </p>
+            <p class="point">
+              overflow:clip over overflow:hidden to avoid breaking sticky.
+            </p>
+            <p class="point">Section-scoped CSS files prevent style leakage.</p>
+            <p class="point">
+              Semantic HTML (details, summary, article, nav) means CSS hooks
+              into meaning, not divs.
+            </p>
+            <p class="point">
+              Progressive enhancement — animations are polish, page works
+              without them.
+            </p>
+          </div>
+          <div>
+            <div class="code-label">reduced motion</div>
+            <div class="code-block">
+              @media (prefers-reduced-motion: reduce) { *, *::before, *::after {
+              animation-duration: .01ms !important; transition-duration: .01ms
+              !important; } }
+            </div>
+            <div class="code-label">BEM naming examples</div>
+            <div class="code-block">
+              /* Block */ .firstlight-nav { } /* Element */
+              .firstlight-nav__link { } /* Modifier */
+              .curriculum-log__item--milestone { }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SLIDE 17: END ═══ -->
+      <div class="slide slide--end" data-i="17">
+        <h1>Thank <span class="accent">You!</span></h1>
+        <p style="max-width: 40ch; margin-inline: auto">
+          That's the full CSS toolkit. Time for the Menti quiz — scan the QR
+          code below.
+        </p>
+        <div class="qr-wrap">
+          <img
+            src="data:image/png;base64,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"
+            alt="Menti Quiz QR Code"
+          />
+        </div>
+        <p class="qr-label">Scan to join the Menti Quiz</p>
+        <p class="meta" style="margin-top: 1.5rem">
+          Frontend Simplified · CSS Masterclass · 2026
+        </p>
+      </div>
+    </div>
+    <!-- /deck -->
+
+    <!-- ── NAV ── -->
+    <div class="nav">
+      <button onclick="go(-1)">← Prev</button>
+      <span id="counter">1 / 18</span>
+      <button onclick="go(1)">Next →</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
