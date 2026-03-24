@@ -59,15 +59,16 @@
           </div>
           <div>
             <div class="code-label">body cursor</div>
-            <div class="code-block">
-              body { cursor: url("data:image/svg+xml, ...arrow SVG...") 3 3,
-              auto; }
-            </div>
+            <div class="code-block">body {
+  cursor: url("data:image/svg+xml,
+    ...arrow SVG...") 3 3, auto;
+}</div>
             <div class="code-label">interactive elements</div>
-            <div class="code-block">
-              a, button, summary, [role="button"] { cursor:
-              url("data:image/svg+xml, ...square SVG...") 4 4, pointer; }
-            </div>
+            <div class="code-block">a, button, summary,
+[role="button"] {
+  cursor: url("data:image/svg+xml,
+    ...square SVG...") 4 4, pointer;
+}</div>
           </div>
         </div>
       </div>
@@ -107,16 +108,20 @@
           </div>
           <div>
             <div class="code-label">:root — global tokens</div>
-            <div class="code-block">
-              :root { --theme-page-bg: #f6f2ea; --theme-accent: #b26a11;
-              --spacing-4: 1rem; }
-            </div>
+            <div class="code-block">:root {
+  --theme-page-bg: #f6f2ea;
+  --theme-accent: #b26a11;
+  --spacing-4: 1rem;
+}</div>
             <div class="code-label">section-scoped tokens</div>
-            <div class="code-block">
-              .broadcast-coaching { --bc-accent: #ffbf47; --bc-text: #f3ede2; }
-              .faq-interrogation { --faq-accent: #ffbf47; --faq-answer-accent:
-              #7cd992; }
-            </div>
+            <div class="code-block">.broadcast-coaching {
+  --bc-accent: #ffbf47;
+  --bc-text: #f3ede2;
+}
+.faq-interrogation {
+  --faq-accent: #ffbf47;
+  --faq-answer-accent: #7cd992;
+}</div>
           </div>
         </div>
       </div>
@@ -150,17 +155,22 @@
           </div>
           <div>
             <div class="code-label">light defaults → dark override</div>
-            <div class="code-block">
-              :root { --theme-page-bg: #f6f2ea; --theme-accent: #b26a11; }
-              body.dark-theme { --theme-page-bg: #080808; --theme-accent:
-              #f5a623; }
-            </div>
+            <div class="code-block">:root {
+  --theme-page-bg: #f6f2ea;
+  --theme-accent: #b26a11;
+}
+body.dark-theme {
+  --theme-page-bg: #080808;
+  --theme-accent: #f5a623;
+}</div>
             <div class="code-label">the only javascript</div>
-            <div class="code-block">
-              if (matchMedia("(prefers-color-scheme: dark)") .matches) {
-              document.body.classList.add("dark-theme"); } function
-              toggleTheme() { document.body.classList.toggle("dark-theme"); }
-            </div>
+            <div class="code-block">if (matchMedia("(prefers-color-scheme: dark)")
+    .matches) {
+  document.body.classList.add("dark-theme");
+}
+function toggleTheme() {
+  document.body.classList.toggle("dark-theme");
+}</div>
           </div>
         </div>
       </div>
@@ -201,18 +211,21 @@
           </div>
           <div>
             <div class="code-label">staggered headline</div>
-            <div class="code-block">
-              .hero__headline-line { opacity: 0; transform: translateY(30px);
-              animation: flLineIn .65s cubic-bezier(.16,1,.3,1) forwards; }
-              .line--light { animation-delay: .5s } .line--strong1 {
-              animation-delay: .65s } .line--strong2 { animation-delay: .8s }
-              .line--strong3 { animation-delay: .95s }
-            </div>
+            <div class="code-block">.hero__headline-line {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: flLineIn .65s
+    cubic-bezier(.16,1,.3,1) forwards;
+}
+.line--light   { animation-delay: .5s }
+.line--strong1 { animation-delay: .65s }
+.line--strong2 { animation-delay: .8s }
+.line--strong3 { animation-delay: .95s }</div>
             <div class="code-label">letter-spacing snap</div>
-            <div class="code-block">
-              @keyframes flChangeSnap { from { letter-spacing: 0.2em } to {
-              letter-spacing: 0 } }
-            </div>
+            <div class="code-block">@keyframes flChangeSnap {
+  from { letter-spacing: 0.2em }
+  to   { letter-spacing: 0 }
+}</div>
           </div>
         </div>
       </div>
@@ -247,18 +260,25 @@
           </div>
           <div>
             <div class="code-label">underline reveal</div>
-            <div class="code-block">
-              .nav__link::after { content: ""; position: absolute; left: 0;
-              right: 0; bottom: -.3rem; height: 1px; background: var(--accent);
-              transform: scaleX(0); transform-origin: left; transition:
-              transform 0.2s ease; } .nav__link:hover::after { transform:
-              scaleX(1); }
-            </div>
+            <div class="code-block">.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -.3rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.nav__link:hover::after {
+  transform: scaleX(1);
+}</div>
             <div class="code-label">ghost button</div>
-            <div class="code-block">
-              .cta:hover { background: transparent; color: var(--accent);
-              border-color: var(--accent); }
-            </div>
+            <div class="code-block">.cta:hover {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}</div>
           </div>
         </div>
       </div>
@@ -289,18 +309,20 @@
           </div>
           <div>
             <div class="code-label">per-card accent</div>
-            <div class="code-block">
-              .card--amber { --accent-color: #e4b84d } .card--teal {
-              --accent-color: #3fc3b3 } .card--coral { --accent-color: #ff7c67 }
-              .card--violet { --accent-color: #9c87ff }
-            </div>
+            <div class="code-block">.card--amber  { --accent-color: #e4b84d }
+.card--teal   { --accent-color: #3fc3b3 }
+.card--coral  { --accent-color: #ff7c67 }
+.card--violet { --accent-color: #9c87ff }</div>
             <div class="code-label">one hover rule, four results</div>
-            <div class="code-block">
-              .outcome-card:hover { transform: translateY(-6px); filter:
-              brightness(1.08); border-color: color-mix(in oklab,
-              var(--accent-color), white 22%); box-shadow: 0 12px 28px
-              color-mix( in oklab, var(--accent-color), black 75%); }
-            </div>
+            <div class="code-block">.outcome-card:hover {
+  transform: translateY(-6px);
+  filter: brightness(1.08);
+  border-color: color-mix(in oklab,
+    var(--accent-color), white 22%);
+  box-shadow: 0 12px 28px color-mix(
+    in oklab,
+    var(--accent-color), black 75%);
+}</div>
           </div>
         </div>
       </div>
@@ -334,16 +356,18 @@
           </div>
           <div>
             <div class="code-label">clip-path number reveal</div>
-            <div class="code-block">
-              .whyus-card__num { clip-path: inset(100% 0 0 0); transition:
-              clip-path .62s ease; } .whyus-card:hover .whyus-card__num {
-              clip-path: inset(0 0 0 0); }
-            </div>
+            <div class="code-block">.whyus-card__num {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path .62s ease;
+}
+.whyus-card:hover .whyus-card__num {
+  clip-path: inset(0 0 0 0);
+}</div>
             <div class="code-label">heading shimmer</div>
-            <div class="code-block">
-              @keyframes whyus-shimmer { 0% { background-position: 120% 0 } 100%
-              { background-position: -30% 0 } }
-            </div>
+            <div class="code-block">@keyframes whyus-shimmer {
+  0%   { background-position: 120% 0 }
+  100% { background-position: -30% 0 }
+}</div>
           </div>
         </div>
       </div>
@@ -396,21 +420,24 @@
           </div>
           <div>
             <div class="code-label">the sticky setup</div>
-            <div class="code-block">
-              .curriculum-mission { overflow: clip; /* NOT hidden! */ }
-              .curriculum-mission__left { position: sticky; top: 3rem; height:
-              fit-content; }
-            </div>
+            <div class="code-block">.curriculum-mission {
+  overflow: clip; /* NOT hidden! */
+}
+.curriculum-mission__left {
+  position: sticky;
+  top: 3rem;
+  height: fit-content;
+}</div>
             <div class="code-label">❌ kills sticky</div>
-            <div class="code-block">
-              .parent { overflow: hidden; } /* creates scroll context → sticky
-              breaks */
-            </div>
+            <div class="code-block">.parent { overflow: hidden; }
+/* creates scroll context → sticky breaks */</div>
             <div class="code-label">mobile fallback</div>
-            <div class="code-block">
-              @media (max-width: 900px) { .curriculum-mission__left { position:
-              static; height: auto; } }
-            </div>
+            <div class="code-block">@media (max-width: 900px) {
+  .curriculum-mission__left {
+    position: static;
+    height: auto;
+  }
+}</div>
           </div>
         </div>
       </div>
@@ -434,12 +461,19 @@
           </div>
           <div>
             <div class="code-label">coordinated hover</div>
-            <div class="code-block">
-              .log__item::before { transform: scaleY(0); transition: transform
-              .25s ease; } .log__item:hover::before { transform: scaleY(1); }
-              .log__item:hover .log__index { opacity: 1; } .log__item:hover
-              .log__title { color: #ffffff; }
-            </div>
+            <div class="code-block">.log__item::before {
+  transform: scaleY(0);
+  transition: transform .25s ease;
+}
+.log__item:hover::before {
+  transform: scaleY(1);
+}
+.log__item:hover .log__index {
+  opacity: 1;
+}
+.log__item:hover .log__title {
+  color: #ffffff;
+}</div>
           </div>
         </div>
       </div>
@@ -470,17 +504,26 @@
           </div>
           <div>
             <div class="code-label">asymmetric grid</div>
-            <div class="code-block">
-              .newswall__grid { display: grid; grid-template-columns: repeat(4,
-              minmax(0, 1fr)); } .news-card:nth-child(1) { grid-column: span 2;
-              } .news-card:nth-child(6) { grid-column: span 2; }
-            </div>
+            <div class="code-block">.newswall__grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+}
+.news-card:nth-child(1) {
+  grid-column: span 2;
+}
+.news-card:nth-child(6) {
+  grid-column: span 2;
+}</div>
             <div class="code-label">hover + avatar color pop</div>
-            <div class="code-block">
-              .news-card:hover { transform: translateY(-5px); box-shadow: 0 14px
-              30px rgba(0,200,83,.09); } .news-card:hover .avatar { filter:
-              grayscale(0%); }
-            </div>
+            <div class="code-block">.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px
+    rgba(0,200,83,.09);
+}
+.news-card:hover .avatar {
+  filter: grayscale(0%);
+}</div>
           </div>
         </div>
       </div>
@@ -507,18 +550,25 @@
           </div>
           <div>
             <div class="code-label">image filter transition</div>
-            <div class="code-block">
-              .card__image { filter: grayscale(100%) contrast(1.2)
-              brightness(.5); transition: filter .5s ease; } .card:hover
-              .card__image { filter: grayscale(0%) contrast(1.1) brightness(.7);
-              }
-            </div>
+            <div class="code-block">.card__image {
+  filter: grayscale(100%)
+    contrast(1.2) brightness(.5);
+  transition: filter .5s ease;
+}
+.card:hover .card__image {
+  filter: grayscale(0%)
+    contrast(1.1) brightness(.7);
+}</div>
             <div class="code-label">hidden link reveal</div>
-            <div class="code-block">
-              .card__link { opacity: 0; transform: translateY(6px); transition:
-              opacity .3s, transform .3s; } .card:hover .card__link { opacity:
-              1; transform: translateY(0); }
-            </div>
+            <div class="code-block">.card__link {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s, transform .3s;
+}
+.card:hover .card__link {
+  opacity: 1;
+  transform: translateY(0);
+}</div>
           </div>
         </div>
       </div>
@@ -544,12 +594,17 @@
           </div>
           <div>
             <div class="code-label">parent hover → child effects</div>
-            <div class="code-block">
-              .features__item:hover .index { opacity: 1; }
-              .features__text::after { transform: scaleX(0); transition:
-              transform 210ms ease; } .features__item:hover .text::after {
-              transform: scaleX(1); }
-            </div>
+            <div class="code-block">.features__item:hover .index {
+  opacity: 1;
+}
+
+.features__text::after {
+  transform: scaleX(0);
+  transition: transform 210ms ease;
+}
+.features__item:hover .text::after {
+  transform: scaleX(1);
+}</div>
           </div>
         </div>
       </div>
@@ -600,20 +655,27 @@
           </div>
           <div>
             <div class="code-label">html — exclusive group</div>
-            <div class="code-block">
-              &lt;details class="faq-item" name="faq"&gt; &lt;summary
-              class="faq-question"&gt; ...question text... &lt;/summary&gt;
-              &lt;div class="faq-answer-wrap"&gt; ...answer... &lt;/div&gt;
-              &lt;/details&gt;
-            </div>
+            <div class="code-block">&lt;details class="faq-item" name="faq"&gt;
+  &lt;summary class="faq-question"&gt;
+    ...question text...
+  &lt;/summary&gt;
+  &lt;div class="faq-answer-wrap"&gt;
+    ...answer...
+  &lt;/div&gt;
+&lt;/details&gt;</div>
             <div class="code-label">css — [open] state</div>
-            <div class="code-block">
-              .faq-question { list-style: none }
-              .faq-question::-webkit-details-marker { display: none; }
-              .toggle::before { content: "[+]" } .faq-item[open] .toggle::before
-              { content: "[−]"; } .faq-item[open] .answer-wrap { max-height:
-              300px; opacity: 1; }
-            </div>
+            <div class="code-block">.faq-question { list-style: none }
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+.toggle::before { content: "[+]" }
+.faq-item[open] .toggle::before {
+  content: "[−]";
+}
+.faq-item[open] .answer-wrap {
+  max-height: 300px;
+  opacity: 1;
+}</div>
           </div>
         </div>
       </div>
@@ -652,19 +714,26 @@
           </div>
           <div>
             <div class="code-label">the entire implementation</div>
-            <div class="code-block">
-              .fadeScroll { animation: fade-scroll both ease;
-              animation-timeline: view(); animation-range: entry 45% cover
-              100vh; } @keyframes fade-scroll { from { opacity: 0; transform:
-              translateY(150px); } to { opacity: 1; transform: translateY(0); }
-              }
-            </div>
+            <div class="code-block">.fadeScroll {
+  animation: fade-scroll both ease;
+  animation-timeline: view();
+  animation-range: entry 45% cover 100vh;
+}
+
+@keyframes fade-scroll {
+  from {
+    opacity: 0;
+    transform: translateY(150px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}</div>
             <div class="code-label">usage — just add the class</div>
-            <div class="code-block">
-              &lt;div class="outcomes-grid fadeScroll"&gt; &lt;div
-              class="whyus-luxe__grid fadeScroll"&gt; &lt;section
-              class="newswall fadeScroll"&gt;
-            </div>
+            <div class="code-block">&lt;div class="outcomes-grid fadeScroll"&gt;
+&lt;div class="whyus-luxe__grid fadeScroll"&gt;
+&lt;section class="newswall fadeScroll"&gt;</div>
           </div>
         </div>
       </div>
@@ -691,14 +760,25 @@
           </div>
           <div>
             <div class="code-label">arrow reveal pattern</div>
-            <div class="code-block">
-              .footer__link { padding-left: 0; transition: padding-left .2s
-              ease; } .footer__link::before { content: "→"; position: absolute;
-              left: -1rem; opacity: 0; transform: translateX(-4px); transition:
-              opacity .2s, transform .2s; } .footer__link:hover { padding-left:
-              1.2rem; } .footer__link:hover::before { opacity: 1; transform:
-              translateX(0); }
-            </div>
+            <div class="code-block">.footer__link {
+  padding-left: 0;
+  transition: padding-left .2s ease;
+}
+.footer__link::before {
+  content: "→";
+  position: absolute;
+  left: -1rem;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .2s, transform .2s;
+}
+.footer__link:hover {
+  padding-left: 1.2rem;
+}
+.footer__link:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}</div>
           </div>
         </div>
       </div>
@@ -744,17 +824,19 @@
           </div>
           <div>
             <div class="code-label">reduced motion</div>
-            <div class="code-block">
-              @media (prefers-reduced-motion: reduce) { *, *::before, *::after {
-              animation-duration: .01ms !important; transition-duration: .01ms
-              !important; } }
-            </div>
+            <div class="code-block">@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}</div>
             <div class="code-label">BEM naming examples</div>
-            <div class="code-block">
-              /* Block */ .firstlight-nav { } /* Element */
-              .firstlight-nav__link { } /* Modifier */
-              .curriculum-log__item--milestone { }
-            </div>
+            <div class="code-block">/* Block */
+.firstlight-nav { }
+/* Element */
+.firstlight-nav__link { }
+/* Modifier */
+.curriculum-log__item--milestone { }</div>
           </div>
         </div>
       </div>
